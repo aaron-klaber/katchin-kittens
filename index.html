@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Katchin' Kittens!</title>
+<meta name="claude:search" content="A cartoon arcade game in the browser. Michael and Isabelle run with a giant cushion and bounce kittens from a raccoon's tower to Mama's cat castle, then bounce a yarn bomb to win the round. Five worlds, solo, two players on one screen, or online; keyboard, gamepad and touch. Similar to classic bounce-and-rescue arcade games.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Bounce the kittens home! A cartoon arcade game for one or two players, on one screen or online.">
+<meta name="theme-color" content="#2a1636">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kittens!">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M10 30 8 6l16 10h16L56 6l-2 24z' fill='%23f5a04c' stroke='%232a1636' stroke-width='4' stroke-linejoin='round'/><ellipse cx='32' cy='36' rx='26' ry='22' fill='%23f5a04c' stroke='%232a1636' stroke-width='4'/><ellipse cx='22' cy='34' rx='5' ry='6'/><ellipse cx='42' cy='34' rx='5' ry='6'/><path d='m28 43 4 4 4-4z' fill='%23ff7f9f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="game" aria-label="Katchin' Kittens game"></canvas>
+<button id="pause" aria-label="Pause" hidden><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg></button>
+<div id="ui"></div>
+<div id="toast" role="status"></div>
+<script src="src/data.js"></script>
+<script src="src/sim.js"></script>
+<script src="src/art.js"></script>
+<script src="src/world.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/fx.js"></script>
+<script src="src/view.js"></script>
+<script src="src/net.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

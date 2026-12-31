@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Two players, one page</title>
+<!-- Both ends of an online game side by side. two.html?net=local&lag=60 fakes the network; two.html?real uses the real one. -->
+<style>body{margin:0;background:#222;display:grid;grid-template-columns:1fr 1fr;gap:6px;height:100vh}iframe{border:0;width:100%;height:100%}</style>
+<iframe id="a"></iframe><iframe id="b"></iframe>
+<script>
+const q = location.search.includes('real') ? '?timer' : (location.search || '?net=local&lag=60') + '&timer', $ = (i) => document.getElementById(i), W = (i) => $(i).contentWindow, D = (i) => $(i).contentDocument;
+const wait = (ms) => new Promise(r => setTimeout(r, ms)), click = (i, a) => { const b = D(i).querySelector(`[data-a=${a}]`); if (!b) throw Error(i + ' has no ' + a + ' on ' + W(i).KK.Game.screen); b.click(); };
+$('a').src = $('b').src = '../index.html' + q;
+window.go = async (world = 0) => {
+  click('a', 'online'); click('a', 'host'); for (let i = 0; i < 80 && W('a').KK.Net.state !== 'waiting'; i++) await wait(200);
+  click('b', 'online'); D('b').getElementById('code').value = W('a').KK.Net.code; click('b', 'join'); for (let i = 0; i < 80 && W('a').KK.Net.state !== 'on'; i++) await wait(200); await wait(500);
+  D('a').querySelectorAll('[data-a=go]')[world].click(); await wait(900); const A = W('a').KK.Game, B = W('b').KK.Game; A.sim.players[0].cpu = true; const s = () => B.sim; W('b').KK.Input.read = () => { const p = s().players[1]; if (B.playing) s().think(p, 1); return [p.in]; }; return state();
+};
+window.state = () => ['a', 'b'].map(i => { const k = W(i).KK, s = k.Game.sim; return { net: k.Net.state, rtt: Math.round(k.Net.rtt), playing: k.Game.playing, phase: s.phase, t: +s.t.toFixed(2), saved: s.saved, round: s.round, drops: s.dropsTotal, score: s.score[0], x: s.players.map(p => Math.round(p.x)), ents: s.ents.map(e => [e.id, Math.round(e.x), Math.round(e.y)]) }; });
+</script>

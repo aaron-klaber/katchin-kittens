@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Art sheet</title><body style="margin:0;background:#7fb6e8"><canvas id=c width=1500 height=1130 style="width:100%"></canvas>
+<script src="../src/data.js"></script><script src="../src/sim.js"></script><script src="../src/art.js"></script><script>
+const c=document.getElementById('c').getContext('2d'),A=KK.Art,t=1.3;
+KK.ALBUM.forEach((k,i)=>A.kitten(c,i,{x:60+(i%12)*105,y:60+Math.floor(i/12)*110,s:1.05*(k.type=='chonk'?1.4:1),t:i,mood:['calm','happy','scared','squint','grumpy','dizzy'][i%6],pose:['fly','sit','fly','run'][i%4]}));
+const kid=(x,y,ch,f,o)=>A.kid(c,Object.assign({char:ch,x,y,vx:0,vy:0,sq:0,hat:'none',pad:'mallow',dash:0,big:0,flat:0,air:false},o),Object.assign({f,ph:o&&o.ph||0,tail:[[0,0],[0,0]],blink:0,mood:'smile',lx:.3,ly:-.5},o),t);
+kid(130,520,'m',.6);kid(360,520,'i',.6,{pad:'donut'});kid(590,520,'m',1,{vx:600,ph:1,mood:'effort',pad:'burger',hat:'viking'});kid(820,520,'i',-1,{vx:-600,ph:2.4,mood:'wow',pad:'melon',tail:[[24,-14],[24,-14]],hat:'wizard'});kid(1050,520,'m',.2,{sq:.45,mood:'cheer',pad:'slime',hat:'crown'});kid(1290,500,'i',.3,{air:true,y:470,vy:-300,mood:'dizzy',pad:'cloud',hat:'space'});
+kid(130,800,'m',0,{pad:'pizza',hat:'pirate',mood:'worry'});kid(360,800,'i',.5,{pad:'rainbow',hat:'phones',mood:'cheer'});kid(560,800,'m',0,{flat:1,hat:'party'});kid(760,800,'i',0,{hat:'ears'});
+A.mama(c,950,800,'idle',0,t,0,1);A.mama(c,1160,800,'idle',0,t,.75,1);A.mama(c,1380,800,'wind',.5,t,0,1);
+['wind','throw','laugh','panic','boom'].forEach((s,i)=>{c.save();c.translate(90+i*190,980);A.rascal(c,{st:s,t:s=='throw'?.15:.5,kind:'kit',type:'norm',look:i,win:0},t);c.restore()});
+A.mama(c,1330,1110,'mega',.5,t,1,1.05);
+[['bomb'],['duck'],['cactus'],['pow','mag'],['pow','big'],['pow','slow'],['pow','shoe'],['pow','heart']].forEach((e,i)=>A.thing(c,{kind:e[0],type:e[0],look:e[1],x:60+i*110,y:1085,rot:0,r:36},t));
+</script>
